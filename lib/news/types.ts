@@ -46,8 +46,17 @@ export interface NewsItem extends NewsFrontmatter {
  * 风格: 柔和色 (bg-*-100 + text-*-700 + border-*-200) 跟全站其他 badge 一致
  */
 export const CATEGORY_BADGE_CLASS: Record<NewsCategory, string> = {
-  公告: "bg-sky-100 text-sky-700 border-sky-200",
-  更新: "bg-emerald-100 text-emerald-700 border-emerald-200",
-  活动: "bg-amber-100 text-amber-700 border-amber-200",
+  公告: "bg-sky-50 text-sky-600 border-sky-400",
+  更新: "bg-emerald-50 text-emerald-600 border-emerald-400",
+  活动: "bg-orange-50 text-orange-600 border-orange-400",
   "公告-维护": "bg-slate-100 text-slate-700 border-slate-200",
 };
+
+export const CATEGORY_HOVER_CLASS: Record<NewsCategory, string> = {
+  公告: "hover:border-sky-300/90 hover:shadow-sky-500/10",
+  更新: "hover:border-emerald-300/90 hover:shadow-emerald-500/10",
+  活动: "hover:border-orange-300/90 hover:shadow-orange-500/10",
+  "公告-维护": "hover:border-slate-300/90 hover:shadow-slate-500/10",
+};
+
+

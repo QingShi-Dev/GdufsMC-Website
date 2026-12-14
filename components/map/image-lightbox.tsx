@@ -503,7 +503,7 @@ export function ImageLightbox({
             onClick={goPrev}
             data-lightbox-control
             aria-label="上一张"
-            className="absolute top-1/2 left-3 sm:left-6 -translate-y-1/2 rounded-lg z-10 w-9 h-12 border border-slate-200/90 text-white bg-white/90 hover:text-slate-200 hover:bg-slate-200 flex items-center justify-center transition-colors  cursor-pointer"
+            className="absolute top-1/2 left-3 sm:left-6 -translate-y-1/2 rounded-md z-10 w-9 h-12 border border-slate-200/90 text-white bg-white/90 hover:text-slate-200 hover:bg-slate-200 flex items-center justify-center transition-colors  cursor-pointer"
           >
             <img
               src="/icons/map/tabs/右侧箭头图标.svg"
@@ -516,7 +516,7 @@ export function ImageLightbox({
             onClick={goNext}
             data-lightbox-control
             aria-label="下一张"
-            className="absolute top-1/2 right-3 sm:right-6 -translate-y-1/2 rounded-lg z-10 w-9 h-12 border border-slate-200/90 text-white bg-white/90 hover:text-slate-200 hover:bg-slate-200 flex items-center justify-center transition-colors cursor-pointer"
+            className="absolute top-1/2 right-3 sm:right-6 -translate-y-1/2 rounded-md z-10 w-9 h-12 border border-slate-200/90 text-white bg-white/90 hover:text-slate-200 hover:bg-slate-200 flex items-center justify-center transition-colors cursor-pointer"
           >
             <img
               src="/icons/map/tabs/右侧箭头图标.svg"

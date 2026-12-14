@@ -55,7 +55,10 @@ export function HeroCarousel({ items }: { items: NewsItem[] }) {
   const [active, setActive] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const [paused, setPaused] = useState(false);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [progress, setProgress] = useState(0);
+  const elapsedRef = useRef(0);
+  const pausedRef = useRef(false);
+  const progressCycleRef = useRef(0);
 
   // 派生值: items 缩短时把 active 钳到合法范围
   // (不是 hook, 不影响 hook 顺序; hook 必须在所有 early return 之前)
@@ -66,11 +69,41 @@ export function HeroCarousel({ items }: { items: NewsItem[] }) {
       if (items.length === 0) return;
       const target = ((i % items.length) + items.length) % items.length;
       if (target === safeActive) return;
+      progressCycleRef.current += 1;
+      elapsedRef.current = 0;
+      setProgress(0);
       setDirection(calcDirection(safeActive, target, items.length));
       setActive(target);
     },
     [safeActive, items.length],
   );
+
+  // 同一帧进度同时驱动指示条和自动切换，暂停后从已走过的位置续播。
+  useEffect(() => {
+    if (paused || items.length <= 1) return;
+
+    let frameId = 0;
+    const progressCycle = progressCycleRef.current;
+    const startedAt = performance.now() - elapsedRef.current;
+    const updateProgress = (now: number) => {
+      elapsedRef.current = Math.min(now - startedAt, AUTO_PLAY_MS);
+      const nextProgress = elapsedRef.current / AUTO_PLAY_MS;
+      setProgress(nextProgress);
+      if (nextProgress >= 1) {
+        goTo(safeActive + 1);
+        return;
+      }
+      frameId = requestAnimationFrame(updateProgress);
+    };
+
+    frameId = requestAnimationFrame(updateProgress);
+    return () => {
+      cancelAnimationFrame(frameId);
+      if (pausedRef.current && progressCycleRef.current === progressCycle) {
+        elapsedRef.current = Math.min(performance.now() - startedAt, AUTO_PLAY_MS);
+      }
+    };
+  }, [safeActive, paused, items.length, goTo]);
 
   // 触摸滑动切换 — 移动端左右滑切换图片 (用户要求)
   //   - 阈值 50px 触发切换, 方向判定阈值 10px (避免误触)
@@ -162,20 +195,6 @@ const onTouchEnd = () => {
     }
   };
 
-  // 自动轮播: 6s 后切下一张, hover 暂停
-  useEffect(() => {
-    if (paused || items.length <= 1) return;
-    timerRef.current = setTimeout(() => {
-      goTo(safeActive + 1);
-    }, AUTO_PLAY_MS);
-    return () => {
-      if (timerRef.current) {
-        clearTimeout(timerRef.current);
-        timerRef.current = null;
-      }
-    };
-  }, [safeActive, paused, items.length, goTo]);
-
   // 键盘导航
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -204,8 +223,14 @@ const onTouchEnd = () => {
       //   - touchAction: "pan-y" 告诉浏览器: 水平 pan 是 app 的事, 别处理 → carousel 自己的 native touchmove (passive: false) 接管
       //   - 垂直 pan (page scroll) 不受影响, 用户可以正常滚页面
       style={{ touchAction: "pan-y" }}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      onMouseEnter={() => {
+        pausedRef.current = true;
+        setPaused(true);
+      }}
+      onMouseLeave={() => {
+        pausedRef.current = false;
+        setPaused(false);
+      }}
     >
       {/* 大图区 — 21:9 比例, 整块可点击进详情 (移动端可左右滑切换, 滑动后不跳) */}
       <Link
@@ -216,7 +241,7 @@ const onTouchEnd = () => {
         onTouchEnd={onTouchEnd}
         // 不在 <Link> 上挂 onTouchMove — React 18 移动端默认 passive listener, preventDefault() 被忽略
         // native touchmove listener 挂在外层 carouselRef 上 (useEffect, { passive: false }), 真正能 preventDefault
-        className="block relative min-h-[12.5rem] sm:aspect-[21/7] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80 shadow-sm shadow-slate-900/[0.04] cursor-pointer"
+        className="block relative min-h-[12.5rem] sm:aspect-[21/7] rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80 shadow-sm shadow-slate-900/[0.04] cursor-pointer"
         role="region"
         aria-roledescription="carousel"
         aria-label={`新闻轮播 — 当前: ${current.title}`}
@@ -252,7 +277,7 @@ const onTouchEnd = () => {
               <div className="flex items-center gap-2 mb-1 sm:mb-3">
                 <span
                   className={cn(
-                    "text-[0.6875rem] sm:text-[0.75rem] font-semibold px-2 py-0.5 rounded-md uppercase tracking-wider",
+                    "text-[0.6875rem] sm:text-[0.75rem] font-semibold px-2 py-0.5 rounded-full uppercase tracking-wider border-1",
                     CATEGORY_BADGE_CLASS[current.category] ?? CATEGORY_BADGE_CLASS["公告"],
                   )}
                 >
@@ -304,18 +329,11 @@ const onTouchEnd = () => {
             </button>
           </>
         )}
-
-        {/* 计数 — 右上角 */}
-        {items.length > 1 && (
-          <div className="hidden sm:flex absolute top-4 right-6 px-2.5 py-1 rounded-full bg-black/40 text-white text-[0.8125rem] font-mono tabular-nums z-10 pointer-events-none">
-            {safeActive + 1} / {items.length}
-          </div>
-        )}
       </Link>
 
-      {/* Dot 指示器 */}
+      {/* 进度指示器：当前条填满时自动切换到下一张 */}
       {items.length > 1 && (
-        <div className="mt-3 flex items-center justify-center gap-1.5">
+        <div className="mt-4.5 flex items-center justify-center gap-1.5">
           {items.map((it, i) => (
             <button
               key={it.slug}
@@ -324,11 +342,23 @@ const onTouchEnd = () => {
                 goTo(i);
               }}
               aria-label={`跳到第 ${i + 1} 条: ${it.title}`}
+              aria-current={i === safeActive ? "true" : undefined}
               className={cn(
-                "h-1.5 rounded-full transition-all",
-                i === safeActive ? "w-5 bg-emerald-500/90" : "w-1.5 bg-slate-300 hover:bg-slate-400 cursor-pointer",
+                "relative h-2.5 rounded-full transition-all",
+                i === safeActive
+                  ? "w-8.5 overflow-hidden bg-emerald-300/75"
+                  : "w-2.5 bg-slate-300 hover:bg-slate-400 cursor-pointer",
               )}
-            />
+            >
+              {i === safeActive && (
+                <span
+                  key={`${it.slug}-${safeActive}`}
+                  aria-hidden="true"
+                  className="absolute inset-0 origin-left rounded-full bg-emerald-400"
+                  style={{ transform: `scaleX(${progress})` }}
+                />
+              )}
+            </button>
           ))}
         </div>
       )}

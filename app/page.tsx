@@ -1,5 +1,6 @@
 import { StatusCard } from "@/components/home/status-card";
 import { HomeMotion } from "@/components/home/home-motion";
+import { GroupPhotoStack } from "@/components/home/group-photo-stack";
 import Link from "next/link";
 
 const FEATURES = [
@@ -46,11 +47,11 @@ export default function Home() {
                 />
                 <div
                     aria-hidden="true"
-                    className="absolute -top-20 -left-20 w-72 h-72 rounded-full bg-sky-200/50 blur-3xl"
+                    className="hero-glow-sky absolute -top-20 -left-20 w-72 h-72 rounded-full bg-sky-200/50 blur-3xl"
                 />
                 <div
                     aria-hidden="true"
-                    className="absolute top-40 -right-20 w-72 h-72 rounded-full bg-emerald-200/50 blur-3xl"
+                    className="hero-glow-emerald absolute top-40 -right-20 w-72 h-72 rounded-full bg-emerald-200/50 blur-3xl"
                 />
 
                 <div className="relative max-w-6xl mx-auto">
@@ -82,7 +83,7 @@ export default function Home() {
                                 多服世界 · 跨校联机 · 长期运营
                             </p>
 
-                            <div className="flex flex-col sm:flex-row justify-center items-center lg:items-start gap-3 lg:justify-start">
+                            <div className="flex flex-col gap-3 sm:gap-4 sm:flex-row justify-center items-center lg:items-start lg:justify-start">
                                 <Link
                                     href="/guide"
                                     className="w-full sm:w-auto px-7 py-3 rounded-full text-[1.125rem] sm:text-[1.25rem] bg-emerald-400 hover:bg-emerald-500 text-white font-semibold transition-colors shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40"
@@ -134,14 +135,7 @@ export default function Home() {
                     </div>
 
                     {/* 玩家合照 */}
-                    <figure className="mt-8 md:mt-16 mx-auto max-w-3xl bg-white/70 p-2 shadow-sm border border-slate-200/70 duration-700 ease-out hover:scale-[1.005] transition-all">
-                        {/* eslint-disable-next-line @next/next/no-img-element -- 本地图 */}
-                        <img
-                            src="/images/group/group-photo.webp"
-                            alt="云城像素社成员合照"
-                            className="w-full ring-1 ring-slate-200/80"
-                        />
-                    </figure>
+                    <GroupPhotoStack />
                 </div>
             </section>
 
@@ -161,7 +155,7 @@ export default function Home() {
                         {FEATURES.map((f) => (
                             <div
                                 key={f.title}
-                                className="group relative px-5 py-4 sm:p-6 sm:pb-4.5 rounded-2xl bg-white/70 backdrop-blur-sm border border-slate-200/70 hover:border-emerald-300/90 hover:shadow-lg hover:shadow-emerald-500/10 hover:-translate-y-0.5 transition-all"
+                                className="group relative px-5 py-4 sm:p-6 sm:pb-4.5 rounded-xl bg-white/70 backdrop-blur-sm border border-slate-200/70 hover:border-emerald-300/90 hover:shadow-lg hover:shadow-emerald-500/10 hover:-translate-y-0.5 transition-all"
                             >
                                 <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-sky-50 via-white to-emerald-50 border border-slate-200 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                                     {/* eslint-disable-next-line @next/next/no-img-element */}

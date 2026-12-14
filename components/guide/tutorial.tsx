@@ -161,7 +161,7 @@ export function Tutorial({ steps }: { steps: Step[] }) {
                 }}
                 aria-current={isActive ? "step" : undefined}
                 className={cn(
-                  "group w-full text-left flex items-center gap-3 sm:gap-3.5 py-1.5 sm:pt-3 sm:pb-2.5 px-3 sm:px-3.5 xl:-mx-3 rounded-xl transition-colors",
+                  "group w-full text-left flex items-center gap-3 sm:gap-3.5 py-1.5 sm:pt-3 sm:pb-2.5 px-3 sm:px-3.5 xl:-mx-3 rounded-lg transition-colors",
                   isActive
                     ? "bg-sky-100"
                     : "hover:bg-slate-100/80 cursor-pointer",
@@ -225,7 +225,7 @@ export function Tutorial({ steps }: { steps: Step[] }) {
           aria-label="四步教程"
           tabIndex={0}
           onKeyDown={onCarouselKeyDown}
-          className="relative rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80 shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
+          className="relative rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80 shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
         >
           {/* 图片区 — panel 占第 0 项, 图顺延到 1..N */}
           {hasContent && current ? (

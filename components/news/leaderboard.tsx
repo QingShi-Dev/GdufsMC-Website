@@ -47,7 +47,7 @@ export function Leaderboard({ data }: { data?: LeaderboardData }) {
       className="lg:sticky lg:top-24 self-start"
       aria-label={data.title}
     >
-      <div className="rounded-2xl bg-white border border-slate-200/80 shadow-sm shadow-slate-900/[0.04] overflow-hidden">
+      <div className="rounded-xl bg-white border border-slate-200/80 shadow-sm shadow-slate-900/[0.04] overflow-hidden">
         {/* 头部 */}
         <div className="p-4 sm:p-5 pb-3 sm:pb-3.5 border-b border-slate-100">
           <h3 className="text-[1.0625rem] font-bold text-slate-900">{data.title}</h3>

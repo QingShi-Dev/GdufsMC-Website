@@ -68,7 +68,7 @@ export default async function NewsDetailPage({ params }: Props) {
       <header className="mb-4 sm:mb-8">
         <div className="flex items-center gap-2 mb-2 sm:mb-4 flex-wrap">
           <span
-            className={`text-[0.8125rem] sm:text-[0.9375rem] font-semibold px-2.5 py-1 rounded-md uppercase tracking-wider ${CATEGORY_BADGE_CLASS[news.category] ?? CATEGORY_BADGE_CLASS["公告"]}`}
+            className={`text-[0.8125rem] sm:text-[0.9375rem] font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider ${CATEGORY_BADGE_CLASS[news.category] ?? CATEGORY_BADGE_CLASS["公告"]}`}
           >
             {news.category}
           </span>

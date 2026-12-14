@@ -198,7 +198,7 @@ function WorldTabs({
   return (
     // 还原成浅色系 (跟之前一致) — 跟深色地图形成对比
     // w-full: 跟下方地图同宽 (地图也是 100% 宽)
-    <div className="w-full bg-white/60 backdrop-blur-md border border-slate-200/85 rounded-t-2xl p-0.5 pb-1.5 sm:p-1.5 pl-3 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 sm:gap-y-0 shadow-sm shadow-slate-900/10">
+    <div className="w-full bg-white/60 backdrop-blur-md border border-slate-200/85 rounded-t-xl p-0.5 pb-1.5 sm:p-1.5 pl-3 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 sm:gap-y-0 shadow-sm shadow-slate-900/10">
       {worlds.map((w) => {
         const active = value === w.id;
         return (
@@ -408,7 +408,7 @@ function ZoomBtn({
       aria-label={ariaLabel}
       disabled={disabled}
       className={cn(
-        "w-9 h-9 rounded-lg bg-white/60 border border-slate-200/80 text-slate-600 hover:text-slate-800 hover:bg-slate-50 flex items-center justify-center shadow-sm transition-all",
+        "w-9 h-9 rounded-md bg-white/60 border border-slate-200/80 text-slate-600 hover:text-slate-800 hover:bg-slate-50 flex items-center justify-center shadow-sm transition-all",
         // 不可用: 半透明 + 取消 hover + 不可点击光标
         // (用户最新要求: 用户一眼能分辨按钮当前是否可操作)
         disabled && "opacity-50 hover:bg-white/60 hover:text-slate-600",
@@ -1988,7 +1988,7 @@ const preloadedUrls = new Set<string>();
   // 空数据兜底
   if (worlds.length === 0 || !world) {
     return (
-      <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center text-slate-500">
+      <div className="rounded-xl border border-dashed border-slate-300 bg-white p-12 text-center text-slate-500">
         没有可显示的地图
       </div>
     );
@@ -2124,7 +2124,7 @@ const preloadedUrls = new Set<string>();
           "relative overflow-hidden select-none",
           isFullscreen
             ? "bg-slate-900"
-            : "rounded-b-xl bg-slate-900 shadow-lg shadow-slate-900/5",
+            : "rounded-b-xl bg-slate-900 shadow-md shadow-slate-900/10",
         )}
         style={{
           // 背景统一 slate-900
@@ -2368,7 +2368,7 @@ const preloadedUrls = new Set<string>();
               全屏下右上空间足够, 跟搜索栏 (左上) 不重叠 */}
         {(!isMobile || !searchVisible || isFullscreen) && (
           <div className="absolute top-3 right-3 z-10 pointer-events-none">
-            <div className="px-2 py-1 rounded-lg bg-white/80 border border-slate-200/80 text-[0.6875rem] sm:text-[0.9375rem] font-mono text-slate-600 shadow-sm tabular-nums">
+            <div className="px-2 py-1 rounded-full bg-white/80 border border-slate-200/80 text-[0.6875rem] sm:text-[0.9375rem] font-mono text-slate-600 shadow-sm tabular-nums">
               {Math.round(k * 100)}%
             </div>
           </div>

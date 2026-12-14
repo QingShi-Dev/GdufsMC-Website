@@ -296,7 +296,7 @@ function LogoIntro() {
               )}
           >
             {/* eslint-disable-next-line @next/next/no-img-element -- 本地小标识图，无需 next/image 优化 */}
-            <img src="/icons/global/组织标识.jpg" className="w-full h-full object-fill rounded-xl" alt=""/>
+            <img src="/icons/global/组织标识.jpg" className="w-full h-full object-fill rounded-lg" alt=""/>
           </div>
           <div>
             <div className="font-bold text-slate-700 text-[1rem] sm:text-[1.125rem] leading-tight group-hover:text-emerald-500 transition-colors">

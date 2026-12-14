@@ -5,8 +5,8 @@ import { SwRegister } from "@/components/global/sw-register";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "云城像素社 - GdufsMC",
-  description: "广外我的世界同好交流会网站，实时查看服务器状态、地图概览、往期活动与游玩帮助。",
+  title: "云城像素社 - GDUFSMC",
+  description: "广外我的世界同好交流会网站，实时查看服务器状态、地图概览、新闻动态与游玩帮助。",
 };
 
 export default function RootLayout({

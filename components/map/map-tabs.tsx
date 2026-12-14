@@ -110,7 +110,7 @@ function MapViewTabsContent() {
               aria-selected={active}
               onClick={() => switchTo(t.id)}
               className={cn(
-                  "group text-left rounded-2xl border p-3 sm:px-7.5 sm:py-5.5",
+                  "group text-left rounded-xl border p-3 sm:px-7.5 sm:py-5.5",
                   "bg-white/70 backdrop-blur-sm border-slate-200/70 hover:border-blue-300/90 hover:shadow-lg hover:shadow-blue-500/10 hover:-translate-y-0.5 transition-all",
                 active
                   ? "border-blue-300/90 cursor-default"

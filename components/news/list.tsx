@@ -9,7 +9,7 @@
 import Link from "next/link";
 import { IconArrowRight } from "@tabler/icons-react";
 import { cn } from "@/lib/global/utils";
-import { CATEGORY_BADGE_CLASS } from "@/lib/news/types";
+import { CATEGORY_BADGE_CLASS, CATEGORY_HOVER_CLASS } from "@/lib/news/types";
 import type { NewsItem } from "@/lib/news/types";
 
 /** 最新 1 条: featured 大卡 (16:10 cover + 右侧文字) */
@@ -17,13 +17,20 @@ function NewsCardFeatured({ item }: { item: NewsItem }) {
   return (
     <Link
       href={`/news/${item.slug}`}
-      className="group relative block rounded-2xl bg-white/70 border border-slate-200/70 hover:border-emerald-300/90 hover:shadow-lg hover:shadow-emerald-500/10 transition-all duration-250 overflow-hidden"
+        className={cn(
+        "group relative block rounded-xl bg-white/70 border border-slate-200/70 hover:shadow-lg transition-all duration-250 overflow-hidden",
+        CATEGORY_HOVER_CLASS[item.category] ?? CATEGORY_HOVER_CLASS["公告"],
+      )}
     >
       <div
         aria-hidden="true"
         // 单段 cn(): bg-gradient + opacity + transition + blur 一次性, 避免多段覆盖丢 duration
-        className={cn(
-          "absolute -right-16 -top-16 w-48 h-48 rounded-full bg-gradient-to-br from-emerald-100/60 to-transparent blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none",
+      className={cn(
+          "absolute -right-16 -top-16 w-48 h-48 rounded-full bg-gradient-to-br blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none",
+          item.category === "公告" && "from-sky-100/60 to-transparent",
+          item.category === "更新" && "from-emerald-100/60 to-transparent",
+          item.category === "活动" && "from-orange-100/60 to-transparent",
+          item.category === "公告-维护" && "from-slate-200/60 to-transparent",
         )}
       />
       <div className="relative grid sm:grid-cols-[1.4fr_1fr] gap-0">
@@ -48,7 +55,7 @@ function NewsCardFeatured({ item }: { item: NewsItem }) {
           <div className="flex items-center gap-2 mb-3 flex-wrap">
             <span
               className={cn(
-                "text-[0.75rem] font-semibold px-2 py-0.5 rounded-md uppercase tracking-wider",
+                "text-[0.75rem] font-semibold px-2 py-0.5 rounded-full uppercase tracking-wider",
                 CATEGORY_BADGE_CLASS[item.category] ?? CATEGORY_BADGE_CLASS["公告"],
               )}
             >
@@ -78,7 +85,10 @@ function NewsCardDefault({ item }: { item: NewsItem }) {
   return (
     <Link
       href={`/news/${item.slug}`}
-      className="group relative block rounded-2xl bg-white/70 border border-slate-200/70 hover:border-emerald-300/90 hover:shadow-lg hover:shadow-emerald-500/10 transition-all duration-250 overflow-hidden"
+      className={cn(
+        "group relative block rounded-xl bg-white/70 border border-slate-200/70 hover:shadow-lg transition-all duration-250 overflow-hidden",
+        CATEGORY_HOVER_CLASS[item.category] ?? CATEGORY_HOVER_CLASS["公告"],
+      )}
     >
       <div
         aria-hidden="true"
@@ -105,7 +115,7 @@ function NewsCardDefault({ item }: { item: NewsItem }) {
         <div className="flex items-center gap-2 mb-2 flex-wrap">
           <span
             className={cn(
-              "text-[0.75rem] font-semibold px-1.5 py-0.5 rounded uppercase tracking-wider",
+              "text-[0.75rem] font-semibold px-1.5 py-0.5 rounded-full uppercase tracking-wider",
               CATEGORY_BADGE_CLASS[item.category] ?? CATEGORY_BADGE_CLASS["公告"],
             )}
           >

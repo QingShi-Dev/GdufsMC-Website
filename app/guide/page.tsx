@@ -30,7 +30,7 @@ export default function HelpPage() {
           </div>
           <div className="grid sm:grid-cols-2 gap-3 px-1.5 sm:px-0">
             {/* 微信群 */}
-            <div className="group relative p-4 sm:p-6 rounded-2xl bg-white/70 backdrop-blur-sm border border-slate-200/70 hover:border-emerald-300/90 hover:shadow-lg hover:shadow-emerald-500/10 hover:-translate-y-0.5 transition-all overflow-hidden">
+            <div className="group relative p-4 sm:p-6 rounded-xl bg-white/70 backdrop-blur-sm border border-slate-200/70 hover:border-emerald-300/90 hover:shadow-lg hover:shadow-emerald-500/10 hover:-translate-y-0.5 transition-all overflow-hidden">
               <div
                 aria-hidden="true"
                 className="absolute -right-16 -top-16 w-44 h-44 rounded-full bg-gradient-to-br from-emerald-100/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity blur-3xl"
@@ -64,7 +64,7 @@ export default function HelpPage() {
                     群公告包含重要信息，入群后请及时阅读
                   </p>
                   <div className="mt-3.5 hidden sm:flex flex-wrap items-center justify-center sm:justify-start gap-1.5 text-[0.8125rem] text-slate-600">
-                    <span className="inline-flex items-center gap-1.5 font-mono px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 border border-slate-200">
+                    <span className="inline-flex items-center gap-1.5 font-mono px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
                       <span className="w-2 h-2 rounded-full bg-emerald-500" />
                       推荐
                     </span>
@@ -74,7 +74,7 @@ export default function HelpPage() {
             </div>
 
             {/* QQ群 */}
-            <div className="group relative p-4 sm:p-6 rounded-2xl bg-white/70 backdrop-blur-sm border border-slate-200/70 hover:border-sky-300/90 hover:shadow-lg hover:shadow-sky-500/10 hover:-translate-y-0.5 transition-all overflow-hidden">
+            <div className="group relative p-4 sm:p-6 rounded-xl bg-white/70 backdrop-blur-sm border border-slate-200/70 hover:border-sky-300/90 hover:shadow-lg hover:shadow-sky-500/10 hover:-translate-y-0.5 transition-all overflow-hidden">
               <div
                 aria-hidden="true"
                 className="absolute -right-16 -top-16 w-44 h-44 rounded-full bg-gradient-to-br from-sky-100/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity blur-3xl"
@@ -108,7 +108,7 @@ export default function HelpPage() {
                     交流推荐微信群
                   </p>
                   <div className="mt-3.5 hidden sm:flex flex-wrap items-center justify-center sm:justify-start gap-1.5 text-[0.8125rem] text-slate-600">
-                    <span className="inline-flex items-center gap-1.5 font-mono px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 border border-slate-200">
+                    <span className="inline-flex items-center gap-1.5 font-mono px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
                       <span className="w-2 h-2 rounded-full bg-sky-500" />
                       备选
                     </span>
@@ -151,7 +151,7 @@ export default function HelpPage() {
               return (
                 <div
                   key={groupKey}
-                  className="group relative px-5 py-3 sm:p-6.5 rounded-2xl bg-white/70 backdrop-blur-sm border border-slate-200/70 hover:border-emerald-300/90 hover:shadow-lg hover:shadow-emerald-500/10 hover:-translate-y-0.5 transition-all"
+                  className="group relative px-5 py-3 sm:p-6.5 rounded-xl bg-white/70 backdrop-blur-sm border border-slate-200/70 hover:border-emerald-300/90 hover:shadow-lg hover:shadow-emerald-500/10 hover:-translate-y-0.5 transition-all"
                 >
                   <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-sky-50 via-white to-emerald-50 border border-slate-200 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                     {/* eslint-disable-next-line @next/next/no-img-element -- 本地静态 SVG */}
@@ -216,14 +216,14 @@ export default function HelpPage() {
               return (
                 <div
                   key={m.name}
-                  className="group relative p-3 sm:p-5.5 rounded-2xl bg-white/70 backdrop-blur-sm border border-slate-200/70 hover:border-emerald-300/90 hover:shadow-lg hover:shadow-emerald-500/10 hover:-translate-y-0.5 transition-all overflow-hidden"
+                  className="group relative p-3 sm:p-5.5 rounded-xl bg-white/70 backdrop-blur-sm border border-slate-200/70 hover:border-emerald-300/90 hover:shadow-lg hover:shadow-emerald-500/10 hover:-translate-y-0.5 transition-all overflow-hidden"
                 >
                   <div className="flex items-start gap-3 sm:gap-4">
                     <div
                       className={`flex-shrink-0 w-10 h-10 rounded-lg ${m.bg} flex items-center justify-center group-hover:scale-110 transition-transform overflow-hidden`}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element -- 本地静态资源 */}
-                      <img src={m.icon} alt="" aria-hidden="true" className="w-6 h-6 object-contain" />
+                      <img src={m.icon} alt="" aria-hidden="true" className="w-6.5 h-6.5 md:w-7.5 md:h-7.5 object-contain rounded" />
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="font-semibold text-[1rem] sm:text-[1.0625rem] text-slate-800 leading-tight">
@@ -257,7 +257,7 @@ export default function HelpPage() {
                 href={e.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative flex items-center gap-3 sm:gap-4 px-3.5 py-2 sm:p-4 rounded-xl bg-white/70 backdrop-blur-sm border border-slate-200/70 hover:border-blue-300/90 hover:shadow-lg hover:shadow-blue-500/10 hover:-translate-y-0.5 transition-all"
+                className="group relative flex items-center gap-3 sm:gap-4 px-3.5 py-2 sm:p-4 rounded-lg bg-white/70 backdrop-blur-sm border border-slate-200/70 hover:border-blue-300/90 hover:shadow-lg hover:shadow-blue-500/10 hover:-translate-y-0.5 transition-all"
               >
                 <div className="flex-shrink-0 w-7 h-7 rounded-lg bg-slate-100 flex items-center justify-center group-hover:bg-blue-50 transition-all">
                   <IconExternalLink className="w-3.5 h-3.5 text-slate-500 group-hover:text-blue-500 transition-colors" />

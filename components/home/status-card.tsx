@@ -253,7 +253,7 @@ function CopyButton({ text }: { text: string }) {
       <button
           type="button"
           onClick={handleClick}
-          className="inline-flex items-center gap-1 px-1 py-0.5 text-[0.75rem] sm:text-[0.8125rem] rounded bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1 px-1 py-0.5 text-[0.75rem] sm:text-[0.8125rem] rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors cursor-pointer"
           aria-label="复制地址"
       >
         <IconCopy className="w-3.5 h-3.5" />
@@ -308,7 +308,7 @@ function GroupSection({
                   allCampus
                       ? "bg-slate-300"
                       : anyOnline
-                          ? "bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"
+                          ? "bg-emerald-500"
                           : "bg-red-500"
               )}
           />
@@ -354,17 +354,17 @@ function GroupSection({
 function ServerRow({ s }: { s: ServerStatusT }) {
   if (s.campusOnly) {
     return (
-        <div className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-emerald-50/80 border border-dashed border-emerald-300/70">
+        <div className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-emerald-50/80 border border-emerald-300/55">
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5">
               <span className="text-[0.8125rem] sm:text-[0.875rem] font-medium text-emerald-900">{s.label}</span>
-              <span className="hidden md:flex text-[0.6875rem] px-1 py-px ml-0.5 rounded bg-emerald-200 text-emerald-800 border border-emerald-300">仅限校内</span>
+              <span className="hidden md:flex text-[0.6875rem] px-1 py-px ml-0.5 rounded-full bg-emerald-200/75 text-emerald-800 border border-emerald-300/75">仅限校内</span>
             </div>
             <div className="font-light text-[0.75rem] sm:text-[0.8125rem] text-emerald-700/80 mt-0.5">{s.host}</div>
           </div>
           <div className="flex flex-col items-end gap-1 flex-shrink-0">
             {s.campusOnly && (
-                <span className="flex md:hidden text-[0.625rem] px-1 py-px mt-0.5 rounded bg-emerald-200 text-emerald-800 border border-emerald-300">
+                <span className="flex md:hidden text-[0.625rem] px-1 py-px mt-0.5 rounded-full bg-emerald-200/75 text-emerald-800 border border-emerald-300/75">
                     仅限校内
                   </span>
             )}
@@ -397,7 +397,7 @@ function ServerRow({ s }: { s: ServerStatusT }) {
                 <span className="text-[0.6875rem] sm:text-[0.875rem] font-medium text-slate-800">{s.desc}</span>
               </span>
               {!s.online && (
-                  <span className="hidden md:flex text-[0.6875rem] px-1 py-px ml-0.5 rounded bg-red-100 text-red-700 border border-red-300/70 font-medium">
+                  <span className="hidden md:flex text-[0.6875rem] px-1 py-px ml-0.5 rounded-full bg-red-100 text-red-700 border border-red-300/70 font-medium">
                   离线
                 </span>
               )}
@@ -425,7 +425,7 @@ function ServerRow({ s }: { s: ServerStatusT }) {
           </div>
           <div className="flex flex-col items-end gap-1 flex-shrink-0">
             {!s.online && (
-                <span className="flex md:hidden text-[0.625rem] px-1 py-px mt-0.5 rounded bg-red-100 text-red-700 border border-red-300/70 font-medium">
+                <span className="flex md:hidden text-[0.625rem] px-1 py-px mt-0.5 rounded-full bg-red-100 text-red-700 border border-red-300/70 font-medium">
                 离线
               </span>
             )}
@@ -546,7 +546,7 @@ export function StatusCard() {
           }}
           className="relative w-full max-w-xl mx-auto"
       >
-        <div className="bg-white/60 backdrop-blur-xl border border-white/40 rounded-2xl p-3 sm:p-4 sm:p-5 shadow-2xl shadow-slate-900/10">
+        <div className="bg-white/60 backdrop-blur-xl border border-white/40 rounded-xl p-3 sm:p-4 sm:p-5 shadow-2xl shadow-slate-900/10">
           {/* header */}
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2.5">
@@ -593,12 +593,12 @@ export function StatusCard() {
                           mass: 0.7,
                           opacity: { duration: 0.16, ease: "easeOut" },
                         }}
-                        className="absolute right-full mr-1.5 top-1/2 flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-emerald-50 border border-emerald-300/70 text-emerald-700 text-[0.75rem] sm:text-[0.8125rem] font-medium whitespace-nowrap shadow-sm shadow-emerald-500/10"
+                        className="absolute right-full mr-1.5 top-1/2 flex items-center gap-1 px-1.5 py-0.5 rounded-lg bg-emerald-50/80 border border-emerald-300/70 text-emerald-700 text-[0.75rem] font-medium whitespace-nowrap"
                         role="status"
                         aria-live="polite"
                     >
                       <IconCircleCheckFilled className="w-3.5 h-3.5 flex-shrink-0" />
-                      已刷新
+                        已刷新
                     </motion.div>
                 )}
               </AnimatePresence>
