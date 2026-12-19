@@ -34,6 +34,11 @@ test("errors never fall back to the original", async () => {
     await assert.rejects(createImageConverter({fetchImpl: async () => new Response("error", {status})})(png()), /原图未提交/);
   }
 });
+test("HTTP rejections explain the failure without echoing the response body", async () => {
+  const convert = createImageConverter({ fetchImpl: async () => new Response("proxy detail", { status: 403 }) });
+  await assert.rejects(convert(png()), (error) =>
+    /HTTP 403/.test(error.message) && /后台地址/.test(error.message) && !/proxy detail/.test(error.message));
+});
 test("HTML and false WebP responses are rejected", async () => {
   await assert.rejects(createImageConverter({ fetchImpl: async () => new Response("login") })(png()));
   await assert.rejects(createImageConverter({ fetchImpl: async () => new Response("not webp", {headers: {"content-type":"image/webp"}}) })(png()));
@@ -44,5 +49,5 @@ test("q85 outputs over 300 KiB are allowed", async () => {
 });
 test("timeout rejects, rather than uploading original", async () => {
   const convert = createImageConverter({timeout: 5, fetchImpl: (_, {signal}) => new Promise((_, reject) => signal.addEventListener("abort", () => reject(Error("timeout"))))});
-  await assert.rejects(convert(png()), /timeout/);
+  await assert.rejects(convert(png()), /超时.*原图未提交/);
 });
